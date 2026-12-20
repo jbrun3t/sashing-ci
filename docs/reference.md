@@ -49,11 +49,11 @@ image needs a restart. A master restart ends running builds.
 
 ## Pipeline and task interface
 
-The series build fetches `git_base` when it starts. Each patch build starts
-from the same commit and applies the series through its assigned patch. An
-apply failure doesn't prevent earlier patches from being checked. Later
-patches report the one that blocked them. The whole-series builds run only
-if no patch fails application or compilation.
+The series build fetches the requested branch, else `git_base`, when it
+starts. Each patch build starts from the same commit and applies the series
+through its assigned patch. An apply failure doesn't prevent earlier patches
+from being checked. Later patches report the one that blocked them. The
+whole-series builds run only if no patch fails application or compilation.
 
 | Task | Purpose |
 | --- | --- |
@@ -75,7 +75,8 @@ result.
 
 Make [`trigger-ci.sh`](../trigger-ci.sh) executable and available on the
 triage bot's `PATH`. Set it as the relevant section's hook and set
-`SASHING_OWNER` to `[patchwork] owner`. The hook submits to
+`SASHING_OWNER` to `[patchwork] owner`. `trigger-ci.sh BRANCH` tests the
+series on that branch of `git_url` instead of `git_base`. The hook submits to
 `http://localhost:8010`, so it must run in the same pod with the sample
 network setup. Serve `pw-check` on a Unix socket shared with the master and
 set `[patchwork] socket` to the path as seen by the master. See the
