@@ -11,7 +11,7 @@ shift 2
 here=$(dirname "$(realpath "$0")")
 
 # Next to the tree, at the same place for every tree: ccache then sees the same relative
-# paths whichever builder checked the tree out (see ccache.conf).
+# paths whichever builder checked the tree out (see the worker image's ccache.conf).
 out=../kbuild
 rm -rf "$out"
 

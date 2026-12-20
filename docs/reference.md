@@ -23,29 +23,15 @@ Use `podman unshare` to access a worker cache owned by a subordinate UID.
 A remote worker needs the same task mount and `BUILDMASTER` pointing to a
 host that accepts its connections on port `9989`.
 
-## Images and updates
+## Updates
 
-[Publish images](https://github.com/jbrun3t/sashing-ci/actions/workflows/images.yml)
-publishes when image inputs change on `main` and on manual dispatch. The
-sample Quadlets use local tags; deployments can use the GHCR references directly.
-For anonymous pulls, the packages must be public.
-
-To build locally from the repository root:
-
-```sh
-podman build -f master/Containerfile -t localhost/sashing-master .
-podman build -f worker/Containerfile -t localhost/sashing-worker .
-podman build -f web/Containerfile -t localhost/sashing-web .
-```
-
-For the web image, `--build-arg REVISION="$(git rev-parse HEAD)"` adds a source
-link to the footer. Replace the image and restart `sashing-web` to update it.
-If the kernel requires a newer dtschema, rebuild the worker image with
-`--no-cache` and restart the workers after their builds finish.
+The images are built and published by
+[sashing-images](https://github.com/jbrun3t/sashing-images). The sample Quadlets
+use local tags; deployments can use the GHCR references directly.
 
 Use `systemctl --user reload sashing-master` for `master.cfg` and
-`project.ini`. A change to an imported module, `buildbot.tac`, or the master
-image needs a restart. A master restart ends running builds.
+`project.ini`. A change to an imported module or to the master image needs a
+restart. A master restart ends running builds.
 
 ## Pipeline and task interface
 

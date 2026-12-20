@@ -11,8 +11,9 @@ The [sample Quadlets](quadlet/) run one project with rootless Podman on Linux
 amd64. Run these commands as the account that will own the services, from the
 Sashing checkout you want to deploy.
 
-1. Choose a full commit SHA from a successful [Publish images](https://github.com/jbrun3t/sashing-ci/actions/workflows/images.yml)
-   run. All three images use that tag. Give them the local names used by the
+1. The images come from [sashing-images](https://github.com/jbrun3t/sashing-images).
+   Choose a full commit SHA from a successful [Publish images](https://github.com/jbrun3t/sashing-images/actions/workflows/images.yml)
+   run there. All three images use that tag. Give them the local names used by the
    sample units:
 
    ```sh
@@ -71,7 +72,7 @@ binding findings don't block the whole-series build.
 
 ## Updates
 
-Update the mounted checkout between builds. Task changes need no restart or
-image rebuild. Reload `sashing-master` for `master.cfg` or project settings;
-restart it after builds finish if imported Python modules changed. See the
-[reference](docs/reference.md) for image builds, backups, and the Buildbot API.
+Update the mounted checkout between builds. Task changes need no restart.
+Reload `sashing-master` for `master.cfg` or project settings; restart it after
+builds finish if imported Python modules changed. See the
+[reference](docs/reference.md) for backups and the Buildbot API.
