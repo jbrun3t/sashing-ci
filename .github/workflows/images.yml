@@ -3,11 +3,6 @@ name: Publish images
 on:
   push:
     branches: [main]
-    paths:
-      - master/Containerfile
-      - worker/**
-      - web/**
-      - .github/workflows/images.yml
   workflow_dispatch:
 
 permissions:
