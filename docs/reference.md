@@ -71,25 +71,6 @@ task exit code as its argument and the task's stdout and stderr on stdin.
 Exit zero and print one nonempty line to set the summary without changing the
 result.
 
-## Patchwork
-
-Make [`trigger-ci.sh`](../trigger-ci.sh) executable and available on the
-triage bot's `PATH`. Set it as the relevant section's hook and set
-`SASHING_OWNER` to `[patchwork] owner`. `trigger-ci.sh BRANCH` tests the
-series on that branch of `git_url` instead of `git_base`. The hook submits to
-`http://localhost:8010`, so it must run in the same pod with the sample
-network setup. Serve `pw-check` on a Unix socket shared with the master and
-set `[patchwork] socket` to the path as seen by the master. See the
-[pw-triage-bot documentation](https://github.com/jbrun3t/pw-triage-bot)
-for the command.
-
-Patch checks are posted on their patch. Series checks are posted on each
-patch with a `series-` prefix. The step's name is the check context, its
-summary is the description, and the URL links to its log. Cancelled steps or
-Buildbot exceptions are reported as warnings; steps that never ran are not
-reported. A rerun replaces the check for the same context. If reporting
-fails, see the master logs; reports aren't retried.
-
 ## Buildbot API and logs
 
 Port `8010` is private to the sample pod. The [submission example](../README.md#submit-a-series-and-check-the-result)

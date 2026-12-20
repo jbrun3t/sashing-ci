@@ -62,21 +62,12 @@ podman run --rm --pod sashing docker.io/curlimages/curl -fsS \
     http://127.0.0.1:8010/api/v2/forceschedulers/series
 ```
 
+Add `"branch":"BRANCH"` to the params to test the series on that branch of
+`git_url` instead of `git_base`.
+
 Open the run in the dashboard to see patch checks, whole-series builds, and
 step logs. A missing declared prerequisite stops the run. Checkpatch and
 binding findings don't block the whole-series build.
-
-## Optional: report to Patchwork
-
-[pw-triage-bot](https://github.com/jbrun3t/pw-triage-bot) can submit new series
-through [`trigger-ci.sh`](trigger-ci.sh). Set the hook's `SASHING_OWNER` to
-`[patchwork] owner` in the project INI. The bot must be able to reach Buildbot
-on port `8010`, and the master must be able to reach the `pw-check` socket at
-`[patchwork] socket`. See the [integration reference](docs/reference.md#patchwork).
-
-Keep Buildbot's writable interface private; expose only the read-only
-dashboard. Keep its public URL and the master database to preserve existing
-Patchwork log links.
 
 ## Updates
 
